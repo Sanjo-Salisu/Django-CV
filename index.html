@@ -8,25 +8,65 @@
   /* Google Fonts */
   @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
-  body {
-    font-family: 'Roboto', sans-serif;
+  /* Reset */
+  * {
     margin: 0;
     padding: 0;
-    background: #f4f6f8;
-    color: #333;
+    box-sizing: border-box;
   }
 
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: #31314f; /* Darker background */
+    color: #f0f0f0;
+    overflow-x: hidden;
+  }
+
+  /* Bubbles background */
+  .bubbles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .bubble {
+    position: absolute;
+    bottom: -100px;
+    background: rgba(255, 120, 0, 0.3);
+    border-radius: 50%;
+    animation: rise 20s infinite ease-in;
+  }
+
+  @keyframes rise {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0.3;
+    }
+    50% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(-1200px) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  /* Container */
   .container {
     max-width: 900px;
     margin: 40px auto;
-    background: #fff;
+    background: rgba(20, 20, 40, 0.95);
     padding: 30px;
     border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
   }
 
   h1, h2, h3 {
-    color: #222;
+    color: #ff7a00;
     margin-bottom: 10px;
   }
 
@@ -49,17 +89,18 @@
     margin: 5px 0;
   }
 
+  a {
+    color: #ff7a00;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
   .section {
     margin-bottom: 25px;
-  }
-
-  ul {
-    list-style: none;
-    padding-left: 0;
-  }
-
-  ul li {
-    margin-bottom: 10px;
+    text-align: justify;
   }
 
   .skills span {
@@ -70,10 +111,15 @@
     margin: 5px 5px 0 0;
     border-radius: 5px;
     font-size: 0.9em;
+    transition: 0.3s;
+  }
+
+  .skills span:hover {
+    background: #ffa14d;
   }
 
   .project {
-    background: #f9f9f9;
+    background: rgba(255, 255, 255, 0.05);
     padding: 15px;
     margin-bottom: 15px;
     border-left: 4px solid #ff7a00;
@@ -96,12 +142,23 @@
 </head>
 <body>
 
+<!-- Animated bubbles -->
+<div class="bubbles">
+  <div class="bubble" style="width: 40px; height: 40px; left: 10%; animation-duration: 25s;"></div>
+  <div class="bubble" style="width: 20px; height: 20px; left: 20%; animation-duration: 18s;"></div>
+  <div class="bubble" style="width: 30px; height: 30px; left: 35%; animation-duration: 22s;"></div>
+  <div class="bubble" style="width: 25px; height: 25px; left: 50%; animation-duration: 20s;"></div>
+  <div class="bubble" style="width: 50px; height: 50px; left: 65%; animation-duration: 28s;"></div>
+  <div class="bubble" style="width: 35px; height: 35px; left: 80%; animation-duration: 24s;"></div>
+  <div class="bubble" style="width: 15px; height: 15px; left: 90%; animation-duration: 16s;"></div>
+</div>
+
 <div class="container">
   <!-- Header -->
   <h1>Salisu Oluwasanjo</h1>
   <div class="contact">
     <p>Email: <a href="mailto:sanjosalisuskillz@gmail.com">sanjosalisuskillz@gmail.com</a></p>
-    <p>Phone: <a href="">+2348061646083</a> </p>
+    <p>Phone: <a href="tel:+2348061646083">+2348061646083</a></p>
     <p>GitHub: <a href="https://github.com/Sanjo-Salisu" target="_blank">github.com/Sanjo-Salisu</a></p>
     <p>Location: Lagos, Nigeria</p>
   </div>
@@ -109,7 +166,7 @@
   <!-- Professional Summary -->
   <div class="section">
     <h2>Professional Summary</h2>
-    <p>Fullstack Web Developer skilled in Django, Python, HTML, CSS, JavaScript, and PostgreSQL. Experienced in building scalable web applications including banking platforms, employee management systems, blogs and secure asset management solutions. Passionate about clean code, responsive design, and delivering business-ready applications.</p>
+    <p>Fullstack Web Developer skilled in Django, Python, HTML, CSS, JavaScript, and PostgreSQL. Experienced in building scalable web applications including banking platforms, employee management systems and secure asset management solutions. Passionate about clean code, responsive design, and delivering business-ready applications.</p>
   </div>
 
   <!-- Skills -->
@@ -124,7 +181,6 @@
     <span>JavaScript</span>
     <span>Tailwind CSS</span>
     <span>Git</span>
-    <span>Docker</span>
   </div>
 
   <!-- Projects -->
@@ -151,7 +207,7 @@
 
     <div class="project">
       <h4>Smart Safe Application</h4>
-      <p>Secure web application for managing digital assets with encryption and 2FA authentication</p>
+      <p>Secure web application for managing digital assets with encryption and 2FA authentication.</p>
       <p><strong>Technologies:</strong> Django, PostgreSQL, Bootstrap, JavaScript</p>
     </div>
   </div>
@@ -161,8 +217,6 @@
     <h2>Education</h2>
     <p><strong>B.Sc. in Computer Science</strong>, Federal University of Technology, Akure, Nigeria | 2024</p>
   </div>
-
-
 </div>
 
 </body>
